@@ -1,0 +1,90 @@
+{
+  "schema": 1,
+  "plugin": "zpm-zsh/pr-cwd-full",
+  "name": "Full current directory",
+  "description": "Full working directory with ~ for home, truncated to the last N components with a leading ellipsis.",
+  "target": "segment",
+  "alternativeTo": "zpm-zsh/pr-cwd",
+  "variable": "pr_cwd_full",
+  "async": true,
+  "requires": {
+    "plugins": [
+      "zpm-zsh/colors"
+    ]
+  },
+  "settings": {
+    "PR_CWD_FULL_DEPTH": {
+      "type": "number",
+      "default": 3,
+      "description": "Number of trailing path components to show; 0 disables truncation."
+    },
+    "PR_CWD_FULL_ELLIPSIS": {
+      "type": "string",
+      "default": "…/",
+      "description": "Text shown before the path when it is truncated."
+    }
+  },
+  "variants": [
+    {
+      "id": "home",
+      "description": "Home directory.",
+      "when": {
+        "dir": "home"
+      },
+      "sample": [
+        {
+          "text": "~",
+          "style": [
+            "blue",
+            "bold"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "regular",
+      "description": "Regular directory.",
+      "when": {
+        "dir": "regular"
+      },
+      "sample": [
+        {
+          "text": "~/projects/app",
+          "style": [
+            "blue",
+            "bold"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bookmark",
+      "description": "Bookmarked directory, shown as a regular path.",
+      "when": {
+        "dir": "bookmark"
+      },
+      "sample": [
+        {
+          "text": "~/projects/app",
+          "style": [
+            "blue",
+            "bold"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "read-only",
+      "description": "Directory without write permission.",
+      "sample": [
+        {
+          "text": "/etc/nginx",
+          "style": [
+            "blue",
+            "bold"
+          ]
+        }
+      ]
+    }
+  ]
+}
