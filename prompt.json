@@ -59,7 +59,7 @@
     },
     {
       "id": "bookmark",
-      "description": "Bookmarked directory, shown as a regular path.",
+      "description": "Directory with a named-directory alias (hash -d); shown as ~name/... when the alias matches.",
       "when": {
         "dir": "bookmark"
       },

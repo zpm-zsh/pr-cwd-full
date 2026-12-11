@@ -26,6 +26,5 @@ function _pr_cwd_full() {
 }
 
 autoload -Uz add-zsh-hook
-add-zsh-hook chpwd _pr_cwd_full
 add-zsh-hook precmd _pr_cwd_full
 _pr_cwd_full
